@@ -73,6 +73,12 @@ const codes = [...['cone', 'column', 'v', 'u'].map((s) => find('W2', (e) => e.sh
     await page.click('#help');
     await shot('help');
     check(await page.locator('#results tr').count() > 9, 'results are missing');
+    // The link to the progress page carries the same totals as the table; the feedback link carries no answers.
+    const sent = await page.evaluate(() => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($('progressLink').querySelector('a').href.split('=')[1].replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)))));
+    const kept = await page.evaluate(() => Object.values(recall('results')).reduce(([r, n], x) => [r + x[1], n + x[0]], [0, 0]));
+    check(sent.t === TOOL.id && sent.p.reduce((s, p) => s + p[2], 0) === kept[0] && sent.p.reduce((s, p) => s + p[3], 0) === kept[1] && kept[0] === kept[1] - 1, `progress link: ${JSON.stringify(sent)}`);
+    const feedback = decodeURIComponent(await page.locator('#feedback a').getAttribute('href'));
+    check(feedback.startsWith(`https://github.com/svgbml/${TOOL.id}/issues/new?body=`) && feedback.includes(TOOL.version) && !/W1-0001|C1-0001/.test(feedback), `feedback link: ${feedback}`);
     await context.close();
   }));
   await browser.close();

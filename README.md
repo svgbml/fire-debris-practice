@@ -24,6 +24,7 @@ Installeren is niet nodig.
 - **Niet te bepalen** en **geen herkenbare vloeistof** zijn ook goede antwoorden.
 - **Drie niveaus:** hogere niveaus hebben rommeliger patronen, kamers die na flashover doorbrandden, meer verdamping en meer stoffen uit verbrand materiaal.
 - **Codes:** een code zoals `C2-4821` geeft altijd dezelfde oefening, zodat je die kunt delen.
+- **Voortgang:** onder *Uitleg* staat een link die je totalen op [één pagina](https://svgbml.github.io/#voortgang) zet met die van de andere oefentools. Ze blijven in je browser.
 
 ![Benzine vergeleken met het vergelijkingsmonster](docs/chromatogram.png)
 
@@ -39,6 +40,8 @@ Installeren is niet nodig.
 ## Internet en updates
 
 Alles gebeurt op je eigen apparaat; ook je resultaten blijven daar. Het programma kijkt hoogstens één keer per dag bij GitHub of er een nieuwe versie is; uitzetten kan bij *Uitleg*. Met *Bijwerken* vervangt het zichzelf in Chrome en Edge. In andere browsers download je zo het nieuwe bestand.
+
+Onder *Uitleg* staat ook een link om feedback te geven. Die opent een bericht op GitHub met alleen de versie, je browser en de taal ingevuld; je verstuurt het zelf.
 
 ## Bronnen
 
