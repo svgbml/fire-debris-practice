@@ -114,6 +114,7 @@ new ResizeObserver(() => { const w = $('chart').clientWidth; if (ex && mode === 
 function renderResults() {
   const all = recall('results', {}), rows = ['shape', 'fuel', 'stage', 'heat', 'quarter', 'quarterNone', 'claimYes', 'claimNo', 'class', 'classNone', 'range', 'report'].filter((k) => all[k]);
   $('results').replaceChildren(...(rows.length ? rows.map((k) => el('tr', {}, el('th', { scope: 'row' }, t('r_' + k)), el('td', {}, t('ofTotal', { n: num(all[k][1]), total: num(all[k][0]) })))) : [el('tr', {}, el('td', {}, t('noResults')))]));
+  showProgress($('results'), rows.map((k) => [...bothNames('r_' + k), all[k][1], all[k][0]])); // stored as [total, right]
   $('clear').hidden = !rows.length;
 }
 function render() {

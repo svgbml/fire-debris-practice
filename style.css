@@ -109,6 +109,7 @@ dialog::backdrop { background:rgba(10,14,18,.6) }
 dialog h3 { margin:1.2rem 0 .3rem }
 dialog ul { padding-left:1.2rem }
 dialog li { margin:.25rem 0 }
+#progressLink { margin-bottom:.6rem }
 dialog form { margin-top:1.2rem }
 dialog table { border-collapse:collapse; margin-bottom:.6rem }
 dialog th, dialog td { text-align:left; font-weight:400; padding:.3rem 1.2rem .3rem 0; border-bottom:1px solid var(--rule) }
