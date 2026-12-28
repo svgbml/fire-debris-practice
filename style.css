@@ -1,0 +1,131 @@
+/* The steel can in which fire debris goes to the lab: grey steel, a paper exhibit label, and the green paper and blue pen of a chart recorder. */
+@font-face { font-family:Barlow; src:url(barlow-400.woff2) format('woff2'); font-weight:400; font-display:swap }
+@font-face { font-family:Barlow; src:url(barlow-600.woff2) format('woff2'); font-weight:600; font-display:swap }
+:root { color-scheme:light dark;
+  --steel:light-dark(#c8d0d5,#1b2024); --panel:light-dark(#f4f6f7,#272d32); --bar:light-dark(#2b3338,#0f1316); --bar-ink:#f2f5f6;
+  --ink:light-dark(#1b2226,#e8ecee); --dim:light-dark(#4d5a62,#a9b5bc); --rule:light-dark(#aab5bb,#46515a); --wash:light-dark(#dfe7ee,#33404c);
+  --act:light-dark(#1c4a8c,#a8c8ff); --act-ink:light-dark(#fff,#0c1d38); --pen:light-dark(#1c4a8c,#93bbff); --ref:light-dark(#a34a00,#ffb070);
+  --paper:light-dark(#edf6ec,#17231c); --grid:light-dark(#bfdabf,#2c4435); --label:light-dark(#fff,#30373d);
+  --good:light-dark(#0c6a42,#7fdcab); --bad:light-dark(#b3202c,#ff9f9c); --focus:light-dark(#d4511a,#ffb070) }
+:root[data-theme=light] { color-scheme:light }
+:root[data-theme=dark] { color-scheme:dark }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; min-height:100dvh; background:var(--steel); color:var(--ink); font:400 1.0625rem/1.42 Barlow,"Segoe UI",system-ui,sans-serif }
+h1, h2, h3, p, ul { margin:0 }
+h1 { font-size:1.45rem; font-weight:600; line-height:1.1 }
+h2 { font-size:1.25rem; font-weight:600; line-height:1.2 }
+h3 { font-size:1.0625rem; font-weight:600 }
+a { color:inherit }
+button, select, input[type=text] { font:inherit; min-height:44px; padding:.3rem .9rem; border:1px solid var(--dim); border-radius:4px; background:var(--panel); color:var(--ink) }
+button, select { cursor:pointer }
+button:hover:not(:disabled) { background:var(--wash) }
+button:disabled { cursor:default }
+.act { background:var(--act); color:var(--act-ink); border-color:var(--act); font-weight:600 }
+.act:hover:not(:disabled) { background:var(--bar); color:var(--bar-ink) }
+:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+.row { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center }
+.dim { color:var(--dim) }
+.good { color:var(--good); font-weight:600 }
+.bad { color:var(--bad); font-weight:600 }
+.check { display:flex; gap:.5rem; align-items:center; min-height:44px; cursor:pointer }
+.check input { width:1.2rem; height:1.2rem; accent-color:var(--act) }
+#update { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; padding:.5rem 1.5rem; background:var(--wash) }
+#update p { flex:1 1 18rem }
+
+header { display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; align-items:center; padding:.6rem 1.5rem; background:var(--bar); color:var(--bar-ink) }
+header button { background:transparent; color:inherit; border-color:transparent }
+header button:hover:not(:disabled) { background:#ffffff22 }
+nav { display:flex; gap:.2rem }
+nav button[aria-current=true], nav button[aria-current=true]:hover { background:var(--panel); color:var(--ink); font-weight:600 }
+fieldset { border:0; margin:0; padding:0; display:flex; align-items:center; min-width:0 }
+legend { float:left; padding:0 .6rem 0 0 }
+fieldset label { position:relative; cursor:pointer }
+fieldset input { position:absolute; inset:0; opacity:0; width:100%; height:100%; margin:0; cursor:pointer }
+fieldset span { display:grid; place-content:center; min-width:44px; min-height:44px; padding:0 .5rem; border:1px solid var(--dim); margin-left:-1px; white-space:nowrap }
+fieldset input:checked + span { background:var(--panel); color:var(--ink); font-weight:600 }
+#zoom input:checked + span { background:var(--act); color:var(--act-ink) }
+fieldset input:focus-visible + span { outline:3px solid var(--focus); outline-offset:2px; position:relative; z-index:1 }
+header .end { margin-left:auto; display:flex; gap:.4rem }
+
+main { display:grid; grid-template-columns:minmax(0,1fr) minmax(21rem,27rem); gap:1.5rem; padding:1.25rem 1.5rem 2rem; max-width:96rem; margin:0 auto; align-items:start }
+#view { min-width:0; position:sticky; top:1rem }
+#scene { position:relative; margin:0 auto }
+#scene canvas, #scene svg { display:block; width:100%; height:auto }
+#scene svg { position:absolute; inset:0; height:100% }
+#caption { margin-top:.6rem; color:var(--dim) }
+#lab { background:var(--panel); padding:.8rem }
+#tools { display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; align-items:center; margin-bottom:.6rem }
+#compareBox { display:flex; flex-wrap:wrap; gap:.2rem .6rem; align-items:center }
+#compareBox select { max-width:100% }
+#chart { display:block; width:100%; touch-action:manipulation; cursor:crosshair }
+#peak { min-height:1.5rem; margin-top:.3rem }
+
+/* the exhibit label */
+#label { background:var(--label); border:2px solid var(--ink); padding:.7rem .9rem .8rem }
+#codeForm { display:flex; gap:.5rem; align-items:center; padding-bottom:.6rem; border-bottom:1px solid var(--rule) }
+#code { width:6.6rem; font-weight:600; font-variant-numeric:tabular-nums }
+#facts { padding:.6rem 0 0 1.1rem }
+#side { display:grid; gap:1rem; align-content:start }
+#status:empty { display:none }
+#task { display:grid; gap:1.3rem }
+.cell { display:grid; gap:.5rem; justify-items:start }
+.answers { display:flex; flex-wrap:wrap; gap:.4rem }
+.answers button { line-height:1.2; text-align:left }
+.answers.lines { flex-direction:column; align-self:stretch; width:100% }
+button.right { background:var(--good); color:light-dark(#fff,#0b2418); border-color:var(--good); font-weight:600 }
+button.wrong { color:var(--bad); border:2px solid var(--bad); text-decoration:line-through }
+.answers button:disabled:not(.right,.wrong) { color:var(--dim); border-color:var(--rule) }
+.finding { display:grid; grid-template-columns:auto 1fr; gap:.2rem .7rem }
+.finding dt { color:var(--dim) }
+.finding dd { margin:0 }
+.finding { margin:0 }
+#next { justify-self:start; min-width:9rem }
+
+.found { fill:none; stroke:#ffdf3d; stroke-width:4px; stroke-dasharray:12 8; paint-order:stroke }
+#lines text { font:600 17px Barlow,sans-serif; text-anchor:middle; fill:#fff }
+#lines .name, #lines .opening { stroke:#14110f; stroke-width:4px; paint-order:stroke; stroke-linejoin:round }
+.quarters { stroke:#fff; stroke-width:1.5px; stroke-dasharray:7 6; fill:none; opacity:.8 }
+.quarter circle { fill:#fff; stroke:#14110f; stroke-width:2px }
+#lines .quarter text { fill:#14110f }
+.quarter.right circle { fill:#0c6a42 } .quarter.wrong circle { fill:#b3202c }
+#lines .quarter.right text, #lines .quarter.wrong text { fill:#fff }
+.craze { fill:none; stroke:#fff; stroke-width:1px }
+.origin circle, .origin path, .ray { fill:none; stroke:#ffdf3d; stroke-width:3.5px }
+.tag rect { fill:#ffdf3d; stroke:#14110f; stroke-width:2px }
+#lines .tag text { fill:#14110f; font-size:20px }
+
+#chart text { font:400 14px Barlow,sans-serif; fill:var(--dim); font-variant-numeric:tabular-nums }
+#chart .strip { fill:var(--ink); font-weight:600 }
+#chart .mid { text-anchor:middle } #chart .end { text-anchor:end }
+.paper { fill:var(--paper) }
+.grid { stroke:var(--grid) } .tick, .base { stroke:var(--dim) }
+.trace { fill:none; stroke:var(--pen); stroke-width:1.5px; stroke-linejoin:round }
+.trace.ref { stroke:var(--ref) }
+.cursor { stroke:var(--focus); stroke-width:1.5px; stroke-dasharray:3 3 }
+
+dialog { border:0; border-top:12px solid var(--bar); padding:1.4rem 1.6rem; max-width:min(46rem,94vw); max-height:92dvh; color:var(--ink); background:var(--panel) }
+dialog::backdrop { background:rgba(10,14,18,.6) }
+dialog h3 { margin:1.2rem 0 .3rem }
+dialog ul { padding-left:1.2rem }
+dialog li { margin:.25rem 0 }
+dialog form { margin-top:1.2rem }
+dialog table { border-collapse:collapse; margin-bottom:.6rem }
+dialog th, dialog td { text-align:left; font-weight:400; padding:.3rem 1.2rem .3rem 0; border-bottom:1px solid var(--rule) }
+
+@media (max-width:899px) {
+  header { padding:.5rem .8rem; gap:.4rem .6rem }
+  header .end { order:-1; gap:0 }
+  header .end button { padding:.3rem .5rem }
+  h1 { order:-2; flex:1; font-size:1.2rem }
+  nav { flex:1 1 100%; order:0 }
+  nav button { flex:1; padding:.3rem .4rem }
+  main { grid-template-columns:minmax(0,1fr); padding:0 0 1.5rem; gap:1rem }
+  #view { position:static }
+  #side, #caption { padding:0 .8rem }
+  #lab { padding:.6rem }
+  #zoom span { padding:0 .35rem }
+  #zoom legend { position:absolute; clip-path:inset(50%) }
+  #lines .name, #lines .opening { font-size:24px }
+  #next { width:100% }
+}
