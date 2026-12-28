@@ -1,2 +1,1 @@
-- **Voortgang:** zet je totalen met één klik op de pagina met al je oefentools. De link staat onder Uitleg.
-- **Feedback:** meld een fout of idee op GitHub vanuit Uitleg.
+- **Licentie:** de licentietekst van het lettertype Barlow zit nu ook in het gedownloade bestand. Aan de oefeningen is niets veranderd.
