@@ -171,4 +171,5 @@ test('the build is one file that loads nothing from elsewhere', () => {
   const html = read(`dist/${TOOL.file}`);
   assert.match(html, /Content-Security-Policy" content="default-src 'none'/);
   assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+href="(?!data:)|@import/);
+  assert.ok(html.includes(read('barlow-LICENSE.txt'))); // the font licence asks that its text travels with every copy
 });
